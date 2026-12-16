@@ -8,6 +8,8 @@
  */
 
 (function () {
+    const CHATBOT_SCRIPT_SRC = document.currentScript ? document.currentScript.src : '';
+
     const MandiChatbot = {
         isOpen: false,
         isThinking: false,
@@ -62,7 +64,13 @@
                 const link = document.createElement('link');
                 link.id = 'mandi-chatbot-css';
                 link.rel = 'stylesheet';
-                link.href = '/static/css/chatbot.css';
+                let cssHref = 'static/css/chatbot.css';
+                if (CHATBOT_SCRIPT_SRC) {
+                    try {
+                        cssHref = new URL('../css/chatbot.css', CHATBOT_SCRIPT_SRC).href;
+                    } catch (_) {}
+                }
+                link.href = cssHref;
                 document.head.appendChild(link);
             }
         },
@@ -302,7 +310,8 @@
                 this.appendMessage('user', text);
                 this.appendMessage('bot', "🗺️ *Opening National Market Atlas map...*");
                 this.speakText("मार्केट एटलस खोला जा रहा है।");
-                setTimeout(() => { window.location.href = '/atlas'; }, 900);
+                const isStatic = window.location.pathname.endsWith('.html') || window.location.hostname.endsWith('github.io') || window.location.pathname.includes('/MANDI_MITRA');
+                setTimeout(() => { window.location.href = isStatic ? 'atlas.html' : '/atlas'; }, 900);
                 return;
             }
 
@@ -311,7 +320,8 @@
                 this.appendMessage('user', text);
                 this.appendMessage('bot', "🔴 *Opening Live AGMARKNET Prices Feed...*");
                 this.speakText("लाइव मंडी भाव खोले जा रहे हैं।");
-                setTimeout(() => { window.location.href = '/live'; }, 900);
+                const isStatic = window.location.pathname.endsWith('.html') || window.location.hostname.endsWith('github.io') || window.location.pathname.includes('/MANDI_MITRA');
+                setTimeout(() => { window.location.href = isStatic ? 'live.html' : '/live'; }, 900);
                 return;
             }
 

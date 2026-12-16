@@ -296,7 +296,7 @@ function displayMarkets(markets) {
                 <hr class="my-2">
                 <div class="text-xs flex justify-between items-center">
                     <span class="text-gray-600">Arr: ${(market.total_arrivals || 0).toLocaleString()} T</span>
-                    <a href="/?commodity=${AtlasState.selectedCommodity || ''}&market=${market.id}" class="text-emerald-700 font-semibold hover:underline flex items-center gap-1">Advisor →</a>
+                    <a href="index.html?commodity=${AtlasState.selectedCommodity || ''}&market=${market.id}&skip=1" class="text-emerald-700 font-semibold hover:underline flex items-center gap-1">Advisor →</a>
                 </div>
             </div>
         `;
