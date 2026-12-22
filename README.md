@@ -174,3 +174,6 @@ flowchart TD
 ## 📜 License
 
 Built with ❤️ for Indian Farmers and the Open Agri-Tech Community. MIT License.
+## Contributors
+
+- Sanjana Gudwar (@sanjanagudwar-design)
